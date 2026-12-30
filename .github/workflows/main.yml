@@ -1,0 +1,46 @@
+name: Gerar APK Android
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do jogo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar ferramentas do sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+
+      - name: Instalar Buildozer
+        run: |
+          pip install --upgrade pip
+          pip install buildozer cython==0.29.36 virtualenv
+
+      - name: Configurar e Compilar APK
+        run: |
+          cp run_tuxemon.py main.py
+          buildozer init
+          sed -i 's/title = My Application/title = Tuxemon/g' buildozer.spec
+          sed -i 's/package.name = myapp/package.name = tuxemon/g' buildozer.spec
+          sed -i 's/package.domain = org.test/package.domain = org.tuxemon/g' buildozer.spec
+          sed -i 's/requirements = python3,kivy/requirements = python3,pygame,pytmx,pyscroll,pillow,babel,natsort,pyyaml,pydantic,requests/g' buildozer.spec
+          sed -i 's/#android.archs = arm64-v8a, armeabi-v7a/android.archs = arm64-v8a/g' buildozer.spec
+          sed -i 's/#android.api = 31/android.api = 35/g' buildozer.spec
+          sed -i 's/#fullscreen = 0/fullscreen = 1/g' buildozer.spec
+          sed -i 's/#orientation = landscape/orientation = landscape/g' buildozer.spec
+          yes | buildozer android debug
+
+      - name: Salvar APK gerado
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tuxemon-Android-APK
+          path: bin/*.apk
