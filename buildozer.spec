@@ -11,10 +11,12 @@ requirements = python3,pygame-ce,pytmx,pillow,pyyaml,pydantic,typing-extensions,
 
 orientation = landscape
 fullscreen = 1
-android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
+android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE,MANAGE_EXTERNAL_STORAGE
 android.api = 34
 android.minapi = 24
-android.build_tools = 34.0.0
+android.sdk_path = /usr/local/lib/android/sdk
+android.ndk_path = /usr/local/lib/android/sdk/ndk/27.3.13750724
+android.accept_sdk_license = True
 android.archs = arm64-v8a
 
 [buildozer]
