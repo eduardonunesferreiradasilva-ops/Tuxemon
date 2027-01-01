@@ -26,6 +26,10 @@ jobs:
         run: |
           pip3 install --user --upgrade buildozer cython==0.29.36 virtualenv
 
+      - name: Limpar exigencias de versao do Pillow
+        run: |
+          find . -maxdepth 2 -type f \( -name "*.txt" -o -name "*.toml" -o -name "*.cfg" \) -exec sed -i -E 's/[Pp]illow[=><!~]+[0-9\.]+/pillow/g' {} +
+
       - name: Compilar APK
         run: |
           sudo mkdir -p /usr/local/lib/android/sdk/tools/bin
