@@ -8,7 +8,7 @@ source.exclude_dirs = tests,bin,.buildozer,.git,.github,docs,scripts
 
 version = 0.5.0
 
-requirements = hostpython3==3.11.9,python3==3.11.9,android,cython==0.29.36,pygame==2.5.2,pytmx,pillow,pyyaml,pydantic==1.10.13,typing-extensions,babel,natsort,pyscroll
+requirements = hostpython3==3.11.9,python3==3.11.9,android,cython==0.29.36,pygame==2.5.2,pygame-menu-ce,pytmx,pillow,pyyaml,pydantic,pydantic-core,typing-extensions,annotated-types,babel,natsort,pyscroll,cbor,websockets,packaging,requests,urllib3,certifi,charset-normalizer,idna,prompt-toolkit,wcwidth
 
 orientation = landscape
 fullscreen = 1
