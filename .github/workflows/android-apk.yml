@@ -24,7 +24,7 @@ jobs:
 
       - name: Instalar Buildozer e Cython
         run: |
-          pip3 install --user --upgrade buildozer cython==0.29.36 virtualenv
+          pip3 install --user --upgrade buildozer cython==0.29.36 "setuptools<70" virtualenv
 
       - name: Limpar exigencias de versao do Pillow
         run: |
@@ -36,7 +36,7 @@ jobs:
           sudo ln -sf /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager /usr/local/lib/android/sdk/tools/bin/sdkmanager
           sudo ln -sf /usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager /usr/local/lib/android/sdk/tools/bin/avdmanager
           export PATH=$PATH:~/.local/bin
-          yes | buildozer android debug > build.log 2>&1 || (grep -i -E "fatal error:|error:|failed:" build.log | tail -n 30 && exit 1)
+          yes | buildozer android debug > build.log 2>&1 || (grep -v "STDERR:" build.log | tail -n 35 && exit 1)
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
