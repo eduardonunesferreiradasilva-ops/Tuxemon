@@ -35,8 +35,6 @@ jobs:
           sudo mkdir -p /usr/local/lib/android/sdk/tools/bin
           sudo ln -sf /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager /usr/local/lib/android/sdk/tools/bin/sdkmanager
           sudo ln -sf /usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager /usr/local/lib/android/sdk/tools/bin/avdmanager
-          buildozer android update || true
-          sed -i "s/shprint(hostpython, 'setup.py'/shprint(hostpython, '-m', 'pip', 'install', 'cython==0.29.36'); shprint(hostpython, 'setup.py'/g" .buildozer/android/platform/python-for-android/pythonforandroid/recipe.py
           yes | buildozer android debug > build.log 2>&1 || (grep -B 35 "Command failed:" build.log && exit 1)
 
       - name: Guardar APK
