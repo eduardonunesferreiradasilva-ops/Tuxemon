@@ -24,7 +24,7 @@ jobs:
 
       - name: Instalar Buildozer e Cython
         run: |
-          sudo pip3 install --break-system-packages --upgrade buildozer cython==0.29.36 "setuptools<70" "cmake==3.28.4" virtualenv
+          sudo pip3 install --break-system-packages --ignore-installed buildozer cython==0.29.36 "setuptools<70" "cmake==3.28.4" virtualenv
 
       - name: Limpar exigencias de versao do Pillow
         run: |
