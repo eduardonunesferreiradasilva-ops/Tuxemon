@@ -7,7 +7,7 @@ source.include_exts = py,png,jpg,jpeg,kv,atlas,tmx,tsx,ogg,wav,mp3,json,yaml,yml
 
 version = 0.5.0
 
-requirements = hostpython3==3.11.9,python3==3.11.9,pygame==2.5.2,pytmx,pillow,pyyaml,pydantic==1.10.13,typing-extensions,babel,natsort,pyscroll
+requirements = hostpython3==3.11.9,python3==3.11.9,cython==0.29.36,pygame==2.5.2,pytmx,pillow,pyyaml,pydantic==1.10.13,typing-extensions,babel,natsort,pyscroll
 
 orientation = landscape
 fullscreen = 1
