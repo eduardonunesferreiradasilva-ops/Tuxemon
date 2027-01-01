@@ -36,7 +36,7 @@ jobs:
           sudo ln -sf /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager /usr/local/lib/android/sdk/tools/bin/sdkmanager
           sudo ln -sf /usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager /usr/local/lib/android/sdk/tools/bin/avdmanager
           export PATH=$PATH:~/.local/bin
-          yes | buildozer android debug > build.log 2>&1 || (grep -v "STDERR:" build.log | tail -n 35 && exit 1)
+          yes | buildozer android debug > build.log 2>&1 || (grep -v "STDERR:" build.log | tail -n 80 && exit 1)
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
