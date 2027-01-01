@@ -32,7 +32,6 @@ dependencies = [
     "babel",
     "cbor",
     "websockets",
-    "pillow",
     "packaging",
     "pygame-ce==2.5.7",
     "pyscroll>=2.31",
