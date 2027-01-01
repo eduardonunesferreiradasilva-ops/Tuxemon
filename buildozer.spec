@@ -4,6 +4,7 @@ package.name = tuxemon
 package.domain = org.tuxemon
 source.dir = .
 source.include_exts = py,png,jpg,jpeg,kv,atlas,tmx,tsx,ogg,wav,mp3,json,yaml,yml,ttf,otf,txt,md
+source.exclude_dirs = tests,bin,.buildozer,.git,.github,docs,scripts
 
 version = 0.5.0
 
