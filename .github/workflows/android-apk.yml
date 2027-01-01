@@ -20,7 +20,7 @@ jobs:
       - name: Instalar dependencias do sistema
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip python3-pip cython3 autoconf libtool libltdl-dev pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev automake
+          sudo apt-get install -y git zip unzip python3-pip cython3 autoconf libtool libltdl-dev pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 libffi-dev libssl-dev automake
 
       - name: Instalar Buildozer e Cython
         run: |
@@ -36,7 +36,7 @@ jobs:
           sudo ln -sf /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager /usr/local/lib/android/sdk/tools/bin/sdkmanager
           sudo ln -sf /usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager /usr/local/lib/android/sdk/tools/bin/avdmanager
           buildozer android update || true
-          sed -i 's/shprint(hostpython, "setup.py"/shprint(hostpython, "-m", "pip", "install", "cython==0.29.36"); shprint(hostpython, "setup.py"/g' .buildozer/android/platform/python-for-android/pythonforandroid/recipe.py
+          sed -i "s/shprint(hostpython, 'setup.py'/shprint(hostpython, '-m', 'pip', 'install', 'cython==0.29.36'); shprint(hostpython, 'setup.py'/g" .buildozer/android/platform/python-for-android/pythonforandroid/recipe.py
           yes | buildozer android debug > build.log 2>&1 || (grep -B 35 "Command failed:" build.log && exit 1)
 
       - name: Guardar APK
